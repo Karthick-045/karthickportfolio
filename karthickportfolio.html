@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karthick R — AI/ML Engineer in training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #EFF3EF;
+    --bg-card: #FCFDFC;
+    --ink: #12241F;
+    --muted: #55655F;
+    --line: #D6DED8;
+    --teal: #0E7C86;
+    --amber: #B8721E;
+    --plum: #7A4B8C;
+    --pulse: #C1443C;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background: var(--teal); color:#fff; }
+
+  a{ color:inherit; }
+
+  .wrap{ max-width:920px; margin:0 auto; padding:0 28px; }
+
+  /* -------- Nav -------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(239,243,239,0.88);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:56px;
+  }
+  .nav-mark{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px; font-weight:600; letter-spacing:0.02em;
+  }
+  .nav-links{ display:flex; gap:22px; list-style:none; margin:0; padding:0; }
+  .nav-links a{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px; text-decoration:none; color:var(--muted);
+    text-transform:lowercase; letter-spacing:0.03em;
+    border-bottom:1px solid transparent;
+    padding-bottom:2px;
+    transition:color .15s, border-color .15s;
+  }
+  .nav-links a:hover{ color:var(--teal); border-color:var(--teal); }
+  @media (max-width:640px){ .nav-links{ gap:14px; } .nav-links a{ font-size:11px; } }
+
+  /* -------- Hero -------- */
+  header.hero{ padding:76px 0 40px; }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--teal); margin:0 0 18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{
+    content:""; width:7px; height:7px; border-radius:50%;
+    background:var(--pulse);
+    box-shadow:0 0 0 0 rgba(193,68,60,.5);
+    animation:pulse-dot 2.4s ease-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce){ .eyebrow::before{ animation:none; } }
+  @keyframes pulse-dot{
+    0%{ box-shadow:0 0 0 0 rgba(193,68,60,.45); }
+    70%{ box-shadow:0 0 0 9px rgba(193,68,60,0); }
+    100%{ box-shadow:0 0 0 0 rgba(193,68,60,0); }
+  }
+
+  h1.title{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(38px, 6.2vw, 64px);
+    line-height:1.03;
+    margin:0 0 6px;
+    letter-spacing:-0.01em;
+  }
+  h1.title em{ font-style:italic; font-weight:500; color:var(--teal); }
+
+  .role{
+    font-family:'JetBrains Mono', monospace;
+    font-size:15px; color:var(--muted); margin:0 0 26px;
+  }
+
+  .tagline{
+    font-size:19px; line-height:1.6; max-width:640px; color:#25352F;
+    margin:0 0 30px;
+  }
+
+  .meta-row{
+    display:flex; flex-wrap:wrap; gap:8px 10px; margin-bottom:8px;
+  }
+  .meta-row a, .meta-row span{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:6px 12px;
+    text-decoration:none;
+    color:var(--ink);
+    background:var(--bg-card);
+  }
+  .meta-row a:hover{ border-color:var(--teal); color:var(--teal); }
+
+  /* -------- Waveform divider (signature element) -------- */
+  .waveform{ display:block; width:100%; height:46px; margin:36px 0; }
+  .waveform path{
+    fill:none; stroke:var(--pulse); stroke-width:1.6;
+    stroke-linecap:round; stroke-linejoin:round;
+    stroke-dasharray:900; stroke-dashoffset:900;
+    animation:draw 2.1s ease-out forwards;
+  }
+  @media (prefers-reduced-motion: reduce){ .waveform path{ animation:none; stroke-dashoffset:0; } }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+
+  /* -------- Section shell -------- */
+  section{ padding:16px 0 54px; }
+  .section-head{
+    display:flex; align-items:baseline; gap:14px; margin-bottom:22px;
+  }
+  .section-num{
+    font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--muted);
+  }
+  h2.h{
+    font-family:'Fraunces', serif; font-weight:600; font-size:26px; margin:0;
+  }
+
+  p.lede{ font-size:16.5px; line-height:1.7; color:#2B3B35; max-width:640px; }
+
+  /* -------- Skills -------- */
+  .skill-grid{
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr));
+    gap:10px;
+  }
+  .skill{
+    font-family:'JetBrains Mono', monospace; font-size:12.5px;
+    border:1px solid var(--line); border-radius:8px;
+    padding:10px 12px; background:var(--bg-card);
+    display:flex; align-items:center; gap:8px;
+  }
+  .skill .sw{ width:6px; height:6px; border-radius:50%; flex:0 0 auto; }
+
+  /* -------- Projects -------- */
+  .filter-row{
+    display:flex; gap:8px; flex-wrap:wrap; margin-bottom:26px;
+  }
+  .filter-row .key{
+    font-family:'JetBrains Mono', monospace; font-size:11.5px;
+    display:flex; align-items:center; gap:6px; color:var(--muted);
+    border:1px solid var(--line); border-radius:999px; padding:5px 11px;
+    background:var(--bg-card);
+  }
+  .filter-row .key .sw{ width:7px; height:7px; border-radius:50%; }
+
+  .project-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:700px){ .project-grid{ grid-template-columns:1fr; } }
+
+  .card{
+    background:var(--bg-card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:22px 22px 20px;
+    position:relative;
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 24px -14px rgba(18,36,31,0.28);
+    border-color:var(--line);
+  }
+  .card-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:10px; }
+  .card h3{
+    font-family:'Fraunces', serif; font-weight:600; font-size:19px; margin:0;
+    line-height:1.25;
+  }
+  .tag{
+    font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:0.03em;
+    text-transform:uppercase; padding:4px 8px; border-radius:6px;
+    color:#fff; white-space:nowrap; flex:0 0 auto;
+  }
+  .card p{ font-size:14.5px; line-height:1.62; color:#334741; margin:0 0 12px; }
+  .stack{ display:flex; flex-wrap:wrap; gap:6px; }
+  .stack span{
+    font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--muted);
+    border:1px solid var(--line); border-radius:6px; padding:3px 8px;
+  }
+  .card .mini-pulse{ position:absolute; bottom:14px; right:16px; width:34px; height:14px; opacity:.55; }
+  .card .mini-pulse path{ fill:none; stroke-width:1.3; stroke-linecap:round; stroke-linejoin:round; }
+
+  /* -------- Timeline (experience/education) -------- */
+  .tl{ list-style:none; margin:0; padding:0; border-left:1px solid var(--line); }
+  .tl li{ position:relative; padding:0 0 26px 26px; }
+  .tl li:last-child{ padding-bottom:0; }
+  .tl li::before{
+    content:""; position:absolute; left:-4.5px; top:4px;
+    width:8px; height:8px; border-radius:50%; background:var(--teal);
+    border:2px solid var(--bg);
+  }
+  .tl .when{ font-family:'JetBrains Mono', monospace; font-size:11.5px; color:var(--muted); margin-bottom:4px; }
+  .tl h4{ font-family:'Fraunces', serif; font-size:17px; font-weight:600; margin:0 0 6px; }
+  .tl p{ font-size:14.5px; line-height:1.6; color:#334741; margin:0; }
+  .tl ul{ margin:8px 0 0; padding-left:18px; }
+  .tl ul li{ padding:0; font-size:14px; color:#334741; line-height:1.6; }
+  .tl ul li::before{ display:none; }
+
+  .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+  @media (max-width:700px){ .two-col{ grid-template-columns:1fr; gap:8px; } }
+
+  .cert-list{ list-style:none; margin:0; padding:0; }
+  .cert-list li{
+    display:flex; justify-content:space-between; gap:10px;
+    padding:11px 0; border-bottom:1px solid var(--line);
+    font-size:14px;
+  }
+  .cert-list li:last-child{ border-bottom:none; }
+  .cert-list .org{ color:var(--muted); font-family:'JetBrains Mono', monospace; font-size:11.5px; white-space:nowrap; }
+
+  /* -------- Footer -------- */
+  footer{ border-top:1px solid var(--line); padding:36px 0 46px; }
+  footer .foot-row{
+    display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px;
+  }
+  footer h3{ font-family:'Fraunces', serif; font-size:24px; margin:0 0 8px; }
+  footer p{ color:var(--muted); font-size:14px; margin:0 0 14px; max-width:420px; line-height:1.6;}
+  footer .meta-row{ margin-bottom:0; }
+  .fine{
+    font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--muted);
+    margin-top:34px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    
+    <ul class="nav-links">
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#path">path</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">Chennai, India — open to ML / SWE internships</p>
+    <h1 class="title">Karthick —<br>building <em>AI that matters.</em></h1>
+    <p class="role">Karthick R — Aspiring Machine Learning Engineer, B.Tech AI &amp; ML @ RMD Engineering College</p>
+    <p class="tagline">I'm Karthick, an undergraduate AI & ML student who enjoys turning real-world problems into focused, practical AI systems. From medical images and health data to posture detection and safer navigation, I build projects that connect machine learning with problems people actually face. Most of my projects start with a simple question: "Can AI make this problem easier, smarter, or more actionable?"</p>
+    <div class="meta-row">
+      <a href="mailto:karthickramesh.045@gmail.com">karthickramesh.045@gmail.com</a>
+      <a href="https://github.com/Karthick-045" target="_blank" rel="noopener">github.com/Karthick-045</a>
+      <a href="tel:+919345307145">+91 93453 07145</a>
+      <span>Chennai, Tamil Nadu</span>
+    </div>
+  </header>
+
+  <svg class="waveform" viewBox="0 0 900 46" preserveAspectRatio="none">
+    <path d="M0,23 L120,23 L145,23 L158,4 L172,42 L186,12 L198,23 L260,23 L620,23 L634,4 L648,42 L662,12 L674,23 L900,23"/>
+  </svg>
+
+  <section id="path">
+    <div class="section-head">
+      <span class="section-num">00</span>
+      <h2 class="h">Currently</h2>
+    </div>
+    <p class="lede">Third-year AI &amp; ML student (GPA 8.2) who spent a month as a Java developer intern at Codsoft, and the rest of the year prototyping healthcare- and vision-focused AI projects — most recently exploring how gene-level data could inform treatment decisions, and how a phone camera can tell you your posture is wrecking your back.</p>
+  </section>
+
+  <section id="skills">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2 class="h">Toolkit</h2>
+    </div>
+    <div class="skill-grid">
+      <div class="skill"><span class="sw" style="background:var(--teal)"></span>Python (ML)</div>
+      
+      <div class="skill"><span class="sw" style="background:var(--plum)"></span>OpenCV / MediaPipe</div>
+      <div class="skill"><span class="sw" style="background:var(--amber)"></span>FastAPI</div>
+      <div class="skill"><span class="sw" style="background:var(--ink)"></span>Java (Spring Boot, Hibernate)</div>
+      <div class="skill"><span class="sw" style="background:var(--ink)"></span>C# · React JS</div>
+      <div class="skill"><span class="sw" style="background:var(--ink)"></span>PHP (MySQL)</div>
+      <div class="skill"><span class="sw" style="background:var(--muted)"></span>SQL &amp; data structures</div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2 class="h">Projects</h2>
+    </div>
+    <div class="filter-row">
+      <span class="key"><span class="sw" style="background:var(--teal)"></span>Healthcare AI</span>
+      <span class="key"><span class="sw" style="background:var(--plum)"></span>Vision &amp; sensing</span>
+      <span class="key"><span class="sw" style="background:var(--amber)"></span>Safety &amp; navigation</span>
+    </div>
+
+    <div class="project-grid">
+
+      <div class="card">
+        <div class="card-top">
+          <h3>Brain Tumor Detection</h3>
+          <span class="tag" style="background:var(--teal)">Healthcare</span>
+        </div>
+        <p>A CNN trained on the BraTS2020 dataset to flag tumor regions in MRI slices — my first real attempt at getting a model to notice something a radiologist would.</p>
+        <div class="stack"><span>Python</span><span>TensorFlow/Keras</span><span>CNN</span><span>OpenCV</span></div>
+      </div>
+
+      
+
+      <div class="card">
+        <div class="card-top">
+          <h3>AI-Enhanced Gene Editing</h3>
+          <span class="tag" style="background:var(--teal)">Healthcare</span>
+        </div>
+        <p>Explores how AI could help narrow down viable gene-editing targets and forecast outcomes before a wet-lab trial — worked through the HBB gene / sickle-cell disease as a concrete case study.</p>
+        <div class="stack"><span>Python</span><span>ML</span><span>Bioinformatics</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h3>Smart Early Disease Risk Analyzer</h3>
+          <span class="tag" style="background:var(--teal)">Healthcare</span>
+        </div>
+        <p>A working prototype that scores disease risk from lifestyle and medical inputs, with a Streamlit front end backed by MySQL — built to be genuinely usable, not just a notebook.</p>
+        <div class="stack"><span>Python</span><span>Streamlit</span><span>MySQL</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h3>PostureQuest AI</h3>
+          <span class="tag" style="background:var(--plum)">Vision</span>
+        </div>
+        <p>Turns a webcam feed into a posture coach: MediaPipe tracks your frame, a classifier scores your posture, and results log to a database — wrapped in a gamified scoring layer so fixing your slouch feels like a challenge, not a chore.</p>
+        <div class="stack"><span>MediaPipe</span><span>Computer Vision</span><span>Database</span></div>
+      </div>
+
+     
+
+      <div class="card" style="grid-column: 1 / -1;">
+        <div class="card-top">
+          <h3>Safest Route</h3>
+          <span class="tag" style="background:var(--amber)">Navigation</span>
+        </div>
+        <p>A route-planning app that scores paths for safety, not just speed — pulling from OpenStreetMap and a maps API to suggest the walk or drive least likely to put you somewhere you don't want to be.</p>
+        <div class="stack"><span>Python (FastAPI)</span><span>OpenStreetMap</span><span>Maps API</span><span>Database</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2 class="h">Experience &amp; education</h2>
+    </div>
+    <ul class="tl">
+      <li>
+        <div class="when">Apr 2025 – May 2025</div>
+        <h4>Java Developer Intern — Codsoft (Remote)</h4>
+        <ul>
+          <li>Analyzed problems and worked with teams to develop solutions</li>
+          <li>Developed and tested Java applications to improve functionality and user experience</li>
+          <li>Collaborated with fellow interns on group projects and presentations</li>
+        </ul>
+      </li>
+      <li>
+        <div class="when">Expected Jan 2028</div>
+        <h4>B.Tech, Artificial Intelligence &amp; Machine Learning</h4>
+        <p>RMD Engineering College, Chennai — GPA 8.2/10</p>
+      </li>
+      <li>
+        <div class="when">2024</div>
+        <h4>Class 12 — Elite Matriculation Higher Secondary School</h4>
+        <p>73%</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="certifications">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2 class="h">Certifications</h2>
+    </div>
+    <ul class="cert-list">
+      <li><span>Oracle Cloud Infrastructure 2025 Certified Data Science Professional</span><span class="org">Oracle · 09/2025</span></li>
+      <li><span>Oracle APEX Cloud Developer Certified Professional</span><span class="org">Oracle · 10/2025</span></li>
+      <li><span>Foundation of Cyber Security</span><span class="org">IBM · 2025</span></li>
+      <li><span>MSA — Master Software Application Training</span><span class="org">2024</span></li>
+      <li><span>Oracle Certified Professional: Java SE 17 Developer</span><span class="org">Oracle · 08/2026</span></li>
+    </ul>
+  </section>
+
+</div>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-row">
+      <div>
+        <h3>Let's talk signal.</h3>
+        <p>Open to ML engineering and software development internships — especially anything at the intersection of AI and healthcare or computer vision.</p>
+      </div>
+      <div class="meta-row">
+        <a href="mailto:karthickramesh.045@gmail.com">Email</a>
+        <a href="https://github.com/Karthick-045" target="_blank" rel="noopener">GitHub</a>
+        <a href="tel:+919345307145">Call</a>
+      </div>
+    </div>
+    <div class="fine">
+      <span>Karthick R · Chennai, Tamil Nadu</span>
+      <span>Built 2026</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
